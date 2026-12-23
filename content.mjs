@@ -12,6 +12,21 @@ export const categories = {
 // En yeni kayıt en üstte. Boş alanlar yayımlanana kadar bağlantı gösterilmez.
 export const mods = [
   {
+    id: 'visual', name: 'FurkanRDR2 Visual', category: 'grafik',
+    description: 'RDR2’de günün saatine ve hava durumuna göre ışığı, renkleri ve atmosferi ayarlayan 16 profil. ReShade gerektirmez.',
+    image: 'assets/visual.jpg', featured: true, version: '0.5.0',
+    imageNote: 'Temsili kapak görseli · Yapay zekâ ile oluşturuldu.',
+    guideTitle: 'Kurulum ve Kullanım Rehberi',
+    steps: [
+      '<strong>Hazırlık.</strong> Windows x64 için oyun sürümünle uyumlu ScriptHookRDR2, tek bir ASI yükleyici ve Lenny’s Mod Loader (LML) gerekir. Bunlar ZIP’e dahil değildir.',
+      '<strong>Oyunu kapat.</strong> Eski Visual dosyalarını oyun dışında yedekle. 0.4.0’dan geçiyorsan FurkanRDR2_Visual.addon64 ve reshade-shaders/Shaders/FurkanRDR2_Visual.fx dosyalarını da oyun dışına taşı. Bu sürüm ek keskinleştirme uygulamaz.',
+      '<strong>ZIP’i aç.</strong> İndir düğmesinden FurkanRDR2_Visual_0.5.0.zip dosyasını al. İçindeki <strong>FurkanRDR2_Visual.asi</strong> dosyasını RDR2.exe’nin yanına kopyala.',
+      '<strong>LML dosyalarını yerleştir.</strong> Arşivin lml klasöründeki FurkanRDR2_Visual klasörünü oyunun lml klasörüne kopyala. install.xml ve fr2v_light.xml dosyaları lml/FurkanRDR2_Visual içinde olmalı.',
+      '<strong>Hikâye Modu’na gir.</strong> Dışarıda karakter kontrolünü aldıktan sonra birkaç saniye bekle. Visual açık başlar. <strong>Ctrl + F10</strong> tuşlarına birlikte yarım saniye basıp bırakarak açıp kapatabilirsin. Red Dead Online için modsuz kurulum kullan.'
+    ],
+    download: 'https://www.mediafire.com/file/6k94c8u6c8i79rm/FurkanRDR2_Visual_0.5.0.zip/file'
+  },
+  {
     id: 'manager', name: 'FurkanRDR2 Mod Manager', category: 'arac',
     description: 'FurkanRDR2 Mod Manager, Red Dead Redemption 2 için ASI ve LML dosyalarını ayrı ayrı inceleyen profesyonel bir mod yönetim aracıdır.',
     image: 'assets/manager.jpg', featured: true,

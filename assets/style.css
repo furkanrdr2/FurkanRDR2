@@ -161,3 +161,12 @@ dd{font-weight:bold}
 }
 
 
+
+/* Mod kartları ve temsili kapaklar */
+@media(min-width:1081px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cover{aspect-ratio:2.5}
+}
+.detail figure{margin:0;min-width:0}
+.detail figcaption{color:var(--muted);font-size:14px}
+.inner li{overflow-wrap:anywhere}

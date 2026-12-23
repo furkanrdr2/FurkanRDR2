@@ -77,7 +77,7 @@ const features = [
   ['diamond','Kategoriler','Türüne göre modları bul'],
   ['latest','Son Eklenenler','Yeni projelere göz at']
 ].map(([key,name,desc],i)=>`<a href="${['modlar.html','rehberler.html','#kategoriler','#son'][i]}">${icon(key)}<span>${name}<small>${desc}</small></span></a>`).join('')
-page('index','RDR2 Mod Merkezi','FurkanRDR2 Mod Manager ve Trainer projelerini incele. Red Dead Redemption 2 modları, Türkçe rehberler ve videoları keşfet.',`
+page('index','RDR2 Mod Merkezi','FurkanRDR2 Visual, Mod Manager ve Trainer projelerini incele. Red Dead Redemption 2 modları, Türkçe rehberler ve videoları keşfet.',`
 <section class="hero">
   <div class="intro">
     <strong>Red Dead Redemption 2</strong>
@@ -103,7 +103,7 @@ page('modlar','Mod Merkezi','RDR2 modlarını ve araçlarını kategoriye göre 
 for (const m of mods) {
   page(m.id,m.name,m.description,`
   <article class="detail">
-    <img src="${m.image}" alt="${m.name} temsili kapak görseli">
+    ${m.imageNote ? '<figure>' : ''}<img src="${m.image}" alt="${m.name} temsili kapak görseli">${m.imageNote ? '<figcaption>'+m.imageNote+'</figcaption></figure>' : ''}
     <div><p>${m.description}</p>
       <dl><dt>Kategori</dt><dd><a href="modlar.html#${m.category}">${categories[m.category]}</a></dd>
       <dt>Sürüm</dt><dd>${m.version || 'Henüz açıklanmadı'}</dd></dl>
