@@ -23,9 +23,13 @@ const socialLinks = `<div class="social"><a href="${social.youtube}" aria-label=
 const brand = '<a class="brand" href="index.html"><img src="assets/logo.jpg" width="112" height="112" alt=""><span>FURKAN<b>RDR2</b><small>RDR2 MOD MERKEZİ</small></span></a>'
 const youtube = `<a class="btn outline" href="${social.youtube}">${icon('play')} YouTube Kanalım ${icon('external')}</a>`
 const url = 'https://furkanrdr2.github.io/FurkanRDR2/'
+const canonicalUrls = new Set()
 function page(id,title,description,body,active=id,image='assets/west.jpg') {
-  const name = title + ' | FurkanRDR2'
+  const name = id === 'index' ? 'FurkanRDR2 | RDR2 Modları, Mod Manager ve Trainer'
+    : title.startsWith('FurkanRDR2 ') ? title + ' – İndir ve Kur' : title + ' | FurkanRDR2'
   const file = id + '.html'
+  const canonical = id === 'index' ? url : url + file
+  canonicalUrls.add(canonical)
   const nav = Object.entries(pages).map(([key,label])=>`<a href="${key}.html"${active===key?' aria-current="page"':''}>${icon(key)}${label}</a>`).join('')
   writeFileSync(new URL(file,import.meta.url),`<!doctype html>
 <html lang="tr">
@@ -35,11 +39,14 @@ function page(id,title,description,body,active=id,image='assets/west.jpg') {
   <title>${name}</title>
   <meta name="description" content="${description}">
   <meta name="theme-color" content="#100606">
+${id === 'index' ? '  <meta name="google-site-verification" content="gJaf2ifr0QGI9IUmT5QbYcQF3ygslEDo543NDEb3lQw">' : ''}
+  <meta property="og:site_name" content="FurkanRDR2">
+  <meta property="og:url" content="${canonical}">
   <meta property="og:title" content="${name}">
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="${url+image}">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="${url+(id==='index'?'':file)}">
+  <link rel="canonical" href="${canonical}">
   <link rel="icon" href="assets/logo.jpg">
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="assets/site.js"></script>
@@ -134,3 +141,11 @@ page('iletisim','İletişim','FurkanRDR2 e-posta adresi, Instagram ve YouTube he
   <a class="row" href="${social.youtube}">${icon('videolar')} YouTube · @FurkanRDR2${icon('external')}</a>
   <a class="row" href="${social.instagram}">${icon('ig')} Instagram · @FurkanRDR2${icon('external')}</a>`)
 
+
+const entries = [...canonicalUrls].map(loc => '  <url><loc>' + loc + '</loc></url>')
+writeFileSync(new URL('sitemap.xml', import.meta.url), [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...entries,
+  '</urlset>', ''
+].join('\n'))
