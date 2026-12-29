@@ -1,0 +1,19 @@
+.plans{margin:42px 0;padding:clamp(18px,3vw,38px);background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.plans h2{margin:8px 0}.plan-status,.terms span{font:var(--title);color:var(--gold);letter-spacing:.06em}
+.plans p{color:var(--muted);max-width:78ch}.plans summary{cursor:pointer;color:var(--gold)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px;margin:24px 0}
+.terms>details{min-width:0;align-self:start;background:#120909;border:1px solid #644636;border-radius:12px}
+.terms summary strong{font:700 38px Barlow,Arial,sans-serif;color:#fff}.terms small{color:var(--muted)}
+.mode-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:22px;margin:22px 0}
+.mode-list section{border-top:1px solid #644636;padding-top:15px}
+.mode-list h3{font:var(--title);color:var(--gold);margin:0 0 8px}
+.mode-list p{margin:0}.plans .version-note{max-width:none;font-size:15px}
+.terms summary{display:grid;gap:6px;padding:20px;list-style:none;border-radius:12px}
+.terms summary::-webkit-details-marker{display:none}
+.terms details:hover,.terms details[open]{border-color:var(--gold)}
+.terms summary b,.order a{display:block;text-align:center;padding:9px 6px;border-radius:7px;font:700 16px Barlow,Arial,sans-serif;background:#492020;color:white;margin-top:8px}
+.terms summary:focus-visible,.order a:focus-visible{outline:3px solid var(--gold)}
+.terms details[open] summary b{display:none}
+.order{padding:0 16px 16px;font-size:15px;overflow-wrap:anywhere}
+.order p{margin:0}.order blockquote{margin:12px 0;padding-left:10px;border-left:2px solid var(--gold);user-select:all}
+.order a{background:#b21621;text-decoration:none}.order a:hover{background:#d61d29}
