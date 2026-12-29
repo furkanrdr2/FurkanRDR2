@@ -1,4 +1,3 @@
-import {plansHtml} from './plans.mjs'
 import { writeFileSync } from 'node:fs'
 import { categories, social, mods, videos } from './content.mjs'
 
@@ -49,7 +48,7 @@ ${id === 'index' ? '  <meta name="google-site-verification" content="gJaf2ifr0QG
   <meta property="og:type" content="website">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="assets/logo.jpg">
-  <link rel="stylesheet" href="assets/style.css">${id === 'trainer' ? '<link rel="stylesheet" href="plans.css">' : ''}
+  <link rel="stylesheet" href="assets/style.css">
   <script defer src="assets/site.js"></script>
 </head>
 <body>
@@ -106,12 +105,11 @@ for (const m of mods) {
   <article class="detail">
     ${m.imageNote ? '<figure>' : ''}<img src="${m.image}" alt="${m.name} temsili kapak görseli">${m.imageNote ? '<figcaption>'+m.imageNote+'</figcaption></figure>' : ''}
     <div><p>${m.description}</p>
-      <dl><dt>Kategori</dt><dd><a href="modlar.html#${m.category}">${categories[m.category]}</a>${m.id === 'trainer' ? '<strong style="display:block;margin-top:.35rem;color:var(--gold);font-size:.95rem">Seçeneklerin %95’i ücretsizdir.</strong>' : ''}</dd>
+      <dl><dt>Kategori</dt><dd><a href="modlar.html#${m.category}">${categories[m.category]}</a></dd>
       <dt>Sürüm</dt><dd>${m.version || 'Henüz açıklanmadı'}</dd></dl>
       ${m.download ? `<a class="btn" href="${m.download}">${icon('down')} İndir</a>` : '<p class="notice">İndirme bağlantısı henüz yayımlanmadı.</p>'}
     </div>
   </article>
-  ${m.id === 'trainer' ? plansHtml : ''}
   <h2>${icon('rehberler')} ${m.guideTitle || 'Kurulum Rehberi'}</h2>
   ${m.steps.length ? '<ol>'+m.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>' : '<p>Bu proje için kurulum adımları henüz yayımlanmadı.</p>'}
   <a class="row" href="rehberler.html">Kurulum öncesi hazırlık ${icon('arrow')}</a>`,'modlar',m.image)
