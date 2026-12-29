@@ -106,7 +106,7 @@ for (const m of mods) {
   <article class="detail">
     ${m.imageNote ? '<figure>' : ''}<img src="${m.image}" alt="${m.name} temsili kapak görseli">${m.imageNote ? '<figcaption>'+m.imageNote+'</figcaption></figure>' : ''}
     <div><p>${m.description}</p>
-      <dl><dt>Kategori</dt><dd><a href="modlar.html#${m.category}">${categories[m.category]}</a></dd>
+      <dl><dt>Kategori</dt><dd><a href="modlar.html#${m.category}">${categories[m.category]}</a>${m.id === 'trainer' ? '<strong style="display:block;margin-top:.35rem;color:var(--gold);font-size:.95rem">HEM ÜCRETSİZ HEM PREMİUM seçenekler mevcuttur.</strong>' : ''}</dd>
       <dt>Sürüm</dt><dd>${m.version || 'Henüz açıklanmadı'}</dd></dl>
       ${m.download ? `<a class="btn" href="${m.download}">${icon('down')} İndir</a>` : '<p class="notice">İndirme bağlantısı henüz yayımlanmadı.</p>'}
     </div>
