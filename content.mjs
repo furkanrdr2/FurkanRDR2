@@ -52,7 +52,7 @@ export const mods = [
       'Script Hook RDR2 ile kurulum için <a href="https://www.dev-c.com/rdr2/scripthookrdr2/"><u>geliştiricinin sayfasından</u></a> oyun sürümünle uyumlu paketi indir. <strong>ScriptHookRDR2.dll</strong> dosyasını RDR2.exe ile aynı klasöre kopyala. Uyumlu bir ASI yükleyicin yoksa paketteki <strong>dinput8.dll</strong> dosyasını da aynı klasöre ekle. Paketteki NativeTrainer.asi ayrı bir trainer olduğu için onu kopyalamana gerek yok.',
       '<strong>FurkanRDR2_Trainer.asi</strong> dosyasını doğrudan RDR2.exe’nin yanına kopyala. Bu dosyayı lml klasörüne taşıma.',
       'Oyunu başlat ve <strong>Hikâye Modu</strong>’nu seç. Red Dead Online’a geçmeden önce oyunu kapat ve modsuz kuruluma dön.'
-    ], download: 'https://www.mediafire.com/file/qjjnbuj50xf4wx6/FurkanRDR2+Trainer.zip/file'
+    ], download: 'https://www.mediafire.com/file/359gw7yo61x82l9/FurkanRDR2+Trainer.zip/file'
   }
 ]
 
